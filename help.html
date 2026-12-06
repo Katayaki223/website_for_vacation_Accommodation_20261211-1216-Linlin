@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>日文・急救</title>
+<meta name="description" content="2026/12/11–12/16 北海道札幌六天五夜行程">
+<meta name="theme-color" content="#FFFCF6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="札幌雪旅">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FFFCF6; --ink:#3E3A39; --pink:#F2A497; --yellow:#F6D27A; --blue:#A8D3E6; --green:#B9DAA5;
+  --white:#FFFFFF; --soft:#F4EFE6;
+  --r:22px; --b:3px solid var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{font-family:"Huninn","PingFang TC","Noto Sans TC",sans-serif;background:var(--paper);color:var(--ink);line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:50;background:var(--paper);border-bottom:var(--b)}
+nav .wrap{display:flex;align-items:center;gap:6px;height:60px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+.logo{font-size:18px;white-space:nowrap;margin-right:auto;display:flex;align-items:center;gap:6px}
+nav a.nl{text-decoration:none;font-size:14px;padding:4px 11px;border:2px solid var(--ink);border-radius:999px;white-space:nowrap;background:var(--white)}
+nav a.nl:active{transform:translateY(1px)}
+
+section{padding:28px 0}
+h2{font-size:24px;font-weight:400;display:flex;align-items:center;gap:10px;margin-bottom:16px}
+h2 .dot{width:18px;height:18px;border:var(--b);border-radius:50%;flex:none}
+.card{background:var(--white);border:var(--b);border-radius:var(--r);padding:18px;box-shadow:4px 4px 0 var(--ink)}
+
+/* hero */
+.hero{padding-top:18px}
+.hero-art{border:var(--b);border-radius:28px;overflow:hidden;background:var(--blue);box-shadow:4px 4px 0 var(--ink)}
+.hero-art svg{display:block;width:100%;height:auto}
+.hero h1{font-size:34px;font-weight:400;line-height:1.25;margin:20px 0 6px;text-align:center}
+.hero .sub{text-align:center;font-size:16px}
+.tagrow{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:12px}
+.pill{font-size:13px;padding:2px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow)}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:20px}
+.cd{background:var(--white);border:var(--b);border-radius:18px;text-align:center;padding:10px 4px}
+.cd b{display:block;font-size:30px;font-weight:400;line-height:1.1;font-variant-numeric:tabular-nums}
+.cd span{font-size:12px}
+.cd:nth-child(1){background:var(--pink)}.cd:nth-child(2){background:var(--yellow)}.cd:nth-child(3){background:var(--green)}.cd:nth-child(4){background:var(--blue)}
+.cd-msg{text-align:center;margin-top:10px;font-size:14px}
+
+/* flights */
+.flights{display:grid;gap:16px}
+.flight{position:relative;overflow:hidden}
+.flight .lab{display:inline-block;font-size:13px;padding:2px 12px;border:2px solid var(--ink);border-radius:999px;margin-bottom:10px}
+.route{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.port{text-align:center;min-width:72px}
+.port b{display:block;font-size:30px;font-weight:400;line-height:1}
+.port small{font-size:12px}
+.port .t{font-size:18px;margin-top:4px}
+.path{flex:1;position:relative;height:40px}
+.path:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed var(--ink)}
+.path svg{position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%)}
+.fmeta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--ink);font-size:14px}
+.note{font-size:13px;opacity:.8;margin-top:10px}
+
+/* days */
+.daytabs{display:flex;gap:8px;overflow-x:auto;padding:4px 4px 10px;margin:0 -4px;scrollbar-width:none}
+.daytabs::-webkit-scrollbar{display:none}
+.daytab{flex:none;font-family:inherit;color:var(--ink);background:var(--white);border:var(--b);border-radius:18px;padding:6px 12px;cursor:pointer;text-align:center;min-width:64px;font-size:13px;line-height:1.3}
+.daytab b{display:block;font-size:22px;font-weight:400}
+.daytab[aria-selected="true"]{background:var(--yellow);box-shadow:3px 3px 0 var(--ink);transform:translate(-1px,-1px)}
+.daytab:focus-visible,.nl:focus-visible,button:focus-visible{outline:3px dashed var(--pink);outline-offset:3px}
+.dayhead{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.dayhead .ic{width:84px;height:84px;flex:none;border:var(--b);border-radius:20px;background:var(--blue);overflow:hidden}
+.dayhead .ic svg{width:100%;height:100%;display:block}
+.dayhead h3{font-size:21px;font-weight:400;line-height:1.3}
+.dayhead p{font-size:14px}
+.bounce{animation:pop .55s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{0%{transform:scale(.92) translateY(10px);opacity:0}60%{transform:scale(1.02) translateY(-3px);opacity:1}100%{transform:none}}
+
+.tl{list-style:none;margin-top:16px;position:relative}
+.tl:before{content:"";position:absolute;left:52px;top:8px;bottom:8px;border-left:3px dotted var(--ink)}
+.tl li{display:grid;grid-template-columns:44px 20px 1fr;gap:0 8px;padding-bottom:14px;position:relative}
+.tl .tm{font-size:14px;text-align:right;padding-top:2px;font-variant-numeric:tabular-nums}
+.tl .nd{width:16px;height:16px;border:3px solid var(--ink);border-radius:50%;background:var(--paper);margin:4px 0 0 2px;z-index:1}
+.tl li.must .nd{background:var(--pink)}
+.tl .bx{background:var(--paper);border:2px solid var(--ink);border-radius:16px;padding:10px 12px}
+.tl li.must .bx{background:#FFF1EE}
+.tl .ti{font-size:16px;display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+.tl .ds{font-size:13.5px;margin-top:3px}
+.tags{display:flex;flex-wrap:wrap;gap:5px;margin-top:6px}
+.tg{font-size:12px;padding:1px 9px;border:2px solid var(--ink);border-radius:999px;white-space:nowrap}
+.tg.jr{background:var(--blue)}.tg.metro{background:var(--green)}.tg.walk{background:var(--yellow)}.tg.bus{background:var(--pink)}.tg.tram{background:var(--white)}.tg.air{background:var(--soft)}
+.must-b{font-size:12px;padding:1px 9px;border-radius:999px;background:var(--ink);color:var(--paper)}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:12px;align-items:center}
+.daytip{margin-top:4px;font-size:14px;background:var(--soft);border-radius:14px;padding:10px 12px;border:2px dashed var(--ink)}
+
+/* todo */
+.todo-top{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.bar{flex:1;height:18px;border:var(--b);border-radius:999px;background:var(--paper);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--green);border-right:3px solid var(--ink);width:0;transition:width .4s}
+.todo-grp{font-size:15px;margin:14px 0 6px;display:flex;align-items:center;gap:6px}
+.todo-grp:first-of-type{margin-top:0}
+.todo label{display:flex;align-items:center;gap:10px;padding:8px 10px;border:2px solid var(--ink);border-radius:14px;margin-bottom:6px;cursor:pointer;background:var(--paper);font-size:15px}
+.todo input{appearance:none;-webkit-appearance:none;width:24px;height:24px;border:3px solid var(--ink);border-radius:8px;background:var(--white);flex:none;display:grid;place-items:center;cursor:pointer}
+.todo input:checked{background:var(--green)}
+.todo input:checked:after{content:"";width:6px;height:11px;border:solid var(--ink);border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.todo input:checked + span{text-decoration:line-through;opacity:.55}
+.btn{font-family:inherit;font-size:13px;color:var(--ink);background:var(--white);border:2px solid var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer}
+
+/* hotel */
+.hotel{display:grid;gap:14px}
+.hotel-art{border:var(--b);border-radius:18px;background:var(--blue);overflow:hidden}
+.hotel-art svg{display:block;width:100%;height:auto}
+.hotel h3{font-size:20px;font-weight:400;line-height:1.35}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14.5px}
+.kv dt{white-space:nowrap}
+.kv dt:before{content:"";display:inline-block;width:10px;height:10px;border:2px solid var(--ink);border-radius:50%;background:var(--yellow);margin-right:6px;vertical-align:1px}
+.actions{display:flex;flex-wrap:wrap;gap:8px}
+.actions a{text-decoration:none;font-size:14px;padding:6px 14px;border:var(--b);border-radius:999px;background:var(--pink)}
+.actions a:nth-child(2){background:var(--green)}
+
+footer{text-align:center;padding:30px 0 50px;font-size:13px}
+
+/* motion */
+.float{animation:float 4s ease-in-out infinite}
+.float2{animation:float 5s ease-in-out infinite .8s}
+.sway{transform-box:fill-box;transform-origin:50% 100%;animation:sway 3.5s ease-in-out infinite}
+.snow circle{animation:fall linear infinite}
+.drift{animation:drift 18s linear infinite}
+.plane{animation:bob 2.4s ease-in-out infinite}
+.blink{animation:blink 2.2s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes bob{0%,100%{transform:translate(-50%,-50%) rotate(0)}50%{transform:translate(-50%,-62%) rotate(-4deg)}}
+@keyframes sway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@keyframes fall{0%{transform:translateY(-30px)}100%{transform:translateY(330px)}}
+@keyframes drift{0%{transform:translateX(-120px)}100%{transform:translateX(720px)}}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.35}}
+@media (prefers-reduced-motion: reduce){
+  *,*:before,*:after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+  .snow{display:none}
+}
+@media (min-width:640px){
+  .hero h1{font-size:44px}
+  .flights{grid-template-columns:1fr 1fr}
+  .hotel{grid-template-columns:1fr 1.2fr;align-items:start}
+}
+
+.sec-h{font-size:18px;font-weight:400;margin:22px 0 10px;display:flex;align-items:center;gap:8px}
+.emg{display:grid;gap:10px}
+.emg a.call{display:grid;grid-template-columns:52px 1fr auto;gap:10px;align-items:center;text-decoration:none;padding:10px 12px;border:var(--b);border-radius:16px;background:var(--white);box-shadow:3px 3px 0 var(--ink)}
+.emg a.call .num{font-size:20px;text-align:center;line-height:1.1}
+.emg a.call b{font-weight:400;font-size:15.5px;display:block}
+.emg a.call small{font-size:12.5px;display:block}
+.emg a.call .go{font-size:13px;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--pink);white-space:nowrap}
+.emg a.call.red{background:#FFF1EE}
+.steps{list-style:none;counter-reset:s;display:grid;gap:8px}
+.steps li{position:relative;padding:8px 12px 8px 44px;border:2px solid var(--ink);border-radius:14px;background:var(--paper);font-size:14.5px;counter-increment:s}
+.steps li:before{content:counter(s);position:absolute;left:10px;top:8px;width:24px;height:24px;border-radius:50%;border:2px solid var(--ink);background:var(--yellow);display:grid;place-items:center;font-size:13px}
+.ph-tabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 10px;scrollbar-width:none}
+.ph-tabs::-webkit-scrollbar{display:none}
+.ph-tab{flex:none;font-family:inherit;color:var(--ink);font-size:14px;padding:4px 14px;border:2px solid var(--ink);border-radius:999px;background:var(--white);cursor:pointer}
+.ph-tab[aria-pressed="true"]{background:var(--yellow);box-shadow:2px 2px 0 var(--ink)}
+.phr{display:grid;gap:8px}
+.phr button{font-family:inherit;color:var(--ink);text-align:left;display:grid;gap:2px;padding:10px 12px;border:2px solid var(--ink);border-radius:14px;background:var(--white);cursor:pointer}
+.phr button .zh{font-size:13px}
+.phr button .ja{font-size:18px;line-height:1.35}
+.phr button .rm{font-size:12px;opacity:.7}
+.big{position:fixed;inset:0;z-index:100;background:var(--paper);display:none;flex-direction:column;align-items:center;justify-content:center;padding:24px;text-align:center}
+.big.show{display:flex}
+.big .ja{font-size:clamp(30px,9vw,56px);line-height:1.35;word-break:keep-all}
+.big .zh{font-size:16px;margin-top:16px}
+.big .hint{font-size:13px;margin-top:6px;opacity:.7}
+.big button{font-family:inherit;margin-top:26px;font-size:16px;color:var(--ink);border:var(--b);border-radius:999px;background:var(--yellow);padding:8px 22px;cursor:pointer}
+.tools{display:grid;gap:10px}
+.tools a{display:flex;align-items:center;gap:12px;text-decoration:none;padding:12px;border:var(--b);border-radius:16px;background:var(--white);box-shadow:3px 3px 0 var(--ink)}
+.tools a .ic{font-size:26px;width:40px;text-align:center}
+.tools a b{font-weight:400;font-size:15.5px;display:block}
+.tools a small{font-size:12.5px}
+</style>
+</head>
+<body>
+
+<nav aria-label="主選單">
+  <div class="wrap">
+    <a class="logo" href="index.html" style="text-decoration:none">
+      <svg width="26" height="26" viewBox="0 0 26 26" aria-hidden="true"><g stroke="#3E3A39" stroke-width="2.5" stroke-linecap="round"><path d="M13 2v22M3.5 7.5l19 11M3.5 18.5l19-11"/></g><circle cx="13" cy="13" r="3.5" fill="#A8D3E6" stroke="#3E3A39" stroke-width="2.5"/></svg>
+      札幌雪旅
+    </a>
+    <a class="nl" href="index.html#weather">天氣</a>
+    <a class="nl" href="index.html#flight">航班</a>
+    <a class="nl" href="index.html#days">行程</a>
+    <a class="nl" href="transit.html">交通</a>
+    <a class="nl" href="todo.html">待辦</a>
+    <a class="nl" href="gifts.html">伴手禮</a>
+    <a class="nl" href="money.html">分帳</a>
+    <a class="nl" href="index.html#hotel">住宿</a>
+    <a class="nl" href="help.html" aria-current="page" style="background:var(--yellow)">日文・急救</a>
+  </div>
+</nav>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-art" style="background:var(--pink)">
+      <svg viewBox="0 0 700 180" role="img" aria-label="對話泡泡與急救箱插圖">
+        <rect width="700" height="180" fill="#F2A497"/>
+        <g class="snow" fill="#FFFCF6" stroke="#3E3A39" stroke-width="1.5"><circle cx="80" cy="0" r="5" style="animation-duration:7s"/><circle cx="620" cy="0" r="4" style="animation-duration:9s;animation-delay:-3s"/></g>
+        <path d="M0 150 Q350 138 700 150 V180 H0Z" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/>
+        <g class="float"><rect x="180" y="44" width="170" height="78" rx="22" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/><path d="M220 122 l-10 22 30-22" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3" stroke-linejoin="round"/><text x="265" y="94" text-anchor="middle" font-size="30" fill="#3E3A39" font-family="Huninn,sans-serif">こんにちは</text></g>
+        <g class="float2"><rect x="410" y="60" width="96" height="74" rx="14" fill="#FFFCF6" stroke="#3E3A39" stroke-width="3"/><path d="M440 60 v-12 h36 v12" fill="none" stroke="#3E3A39" stroke-width="3"/><path d="M458 80 v34 M441 97 h34" stroke="#F2A497" stroke-width="10" stroke-linecap="round"/></g>
+      </svg>
+    </div>
+    <h1>日文小卡・急救資訊</h1>
+    <p class="sub">點日文句子會放大，直接拿給店員或路人看</p>
+  </div>
+</section>
+
+<section style="padding-top:6px">
+  <div class="wrap">
+    <h2><span class="dot" style="background:var(--pink)"></span>緊急電話</h2>
+    <div class="emg">
+      <a class="call red" href="tel:110"><span class="num">🚓<br>110</span><span><b>警察</b><small>遇到犯罪、事故、東西被偷</small></span><span class="go">撥打</span></a>
+      <a class="call red" href="tel:119"><span class="num">🚑<br>119</span><span><b>救護車・消防</b><small>受傷、急病、火災（說「救急車をお願いします」）</small></span><span class="go">撥打</span></a>
+      <a class="call" href="tel:#7119"><span class="num">🩺<br>#7119</span><span><b>札幌救急安心中心</b><small>不確定要不要叫救護車時，可以先打來諮詢（24 小時，日語）</small></span><span class="go">撥打</span></a>
+      <a class="call" href="tel:+815038162787"><span class="num">☎️</span><span><b>Japan Visitor Hotline（日本觀光局）</b><small>050-3816-2787，24 小時，可說中文、英文</small></span><span class="go">撥打</span></a>
+      <a class="call" href="tel:+81112222930"><span class="num">🇹🇼</span><span><b>駐日代表處 札幌分處</b><small>011-222-2930（平日 9:00–18:00）・北4西4 伊藤大樓 5F，札幌站步行約 5 分</small></span><span class="go">撥打</span></a>
+      <a class="call red" href="tel:+818014602568"><span class="num">🆘</span><span><b>札幌分處 急難救助專線</b><small>080-1460-2568（被捕、重大犯罪、緊急就醫等危及安全時）</small></span><span class="go">撥打</span></a>
+      <a class="call" href="tel:+886800085095"><span class="num">🌏</span><span><b>外交部 旅外急難救助</b><small>境外撥 +886-800-085-095（台灣境內 0800-085-095）</small></span><span class="go">撥打</span></a>
+      <a class="call" href="tel:+81117294055"><span class="num">🏨</span><span><b>Hotel MyStays 札幌站北口</b><small>011-729-4055・北8西4-15</small></span><span class="go">撥打</span></a>
+    </div>
+
+    <h3 class="sec-h">🛂 護照遺失怎麼辦</h3>
+    <ol class="steps">
+      <li>先到最近的派出所（交番）報案，拿到「遺失届」的<b style="font-weight:400">受理番號</b>。</li>
+      <li>準備 2 張證件照（4.5×3.5 cm）、台灣身分證或駕照、回程機票。</li>
+      <li>平日到<b style="font-weight:400">札幌分處</b>申請「入國證明書」，可以憑它搭機回台。記得先打電話確認。</li>
+      <li>回台後再到外交部領事事務局補辦護照。</li>
+    </ol>
+    <h3 class="sec-h">✈️ 班機延誤・取消</h3>
+    <ol class="steps">
+      <li>打開 AirAsia App 或到國際線 2F 櫃台確認改票方式。</li>
+      <li>保留延誤證明、餐費、住宿收據，回台申請旅遊不便險理賠。</li>
+      <li>大雪時 JR 也可能誤點，去機場前先看下方「JR 運行情報」。</li>
+    </ol>
+    <h3 class="sec-h">👜 東西掉了</h3>
+    <ol class="steps">
+      <li>在電車、地鐵上掉的：到車站窗口說「忘れ物をしました」，JR 和地鐵都有遺失物中心。</li>
+      <li>在路上掉的：到最近的交番報案。日本撿到東西的人通常會送到警察。</li>
+    </ol>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="dot" style="background:var(--green)"></span>日文小卡</h2>
+    <div class="ph-tabs" id="phTabs" role="group" aria-label="情境"></div>
+    <div class="phr" id="phList"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2><span class="dot" style="background:var(--blue)"></span>翻譯・即時資訊</h2>
+    <div class="tools">
+      <a href="https://lens.google/" target="_blank" rel="noopener"><span class="ic">📷</span><span><b>Google Lens 拍照翻譯</b><small>對著菜單、招牌拍照，直接看中文</small></span></a>
+      <a href="https://translate.google.com/?sl=ja&tl=zh-TW&op=images" target="_blank" rel="noopener"><span class="ic">🖼</span><span><b>Google 翻譯（圖片）</b><small>上傳照片翻譯日文→繁中</small></span></a>
+      <a href="https://translate.google.com/?sl=zh-TW&tl=ja&op=translate" target="_blank" rel="noopener"><span class="ic">💬</span><span><b>Google 翻譯（文字・語音）</b><small>中文→日文，可以用 App 開對話模式</small></span></a>
+      <a href="https://www3.jrhokkaido.co.jp/webunkou/" target="_blank" rel="noopener"><span class="ic">🚆</span><span><b>JR 北海道 列車運行情報</b><small>大雪誤點、停駛即時資訊</small></span></a>
+      <a href="https://www.city.sapporo.jp/st/" target="_blank" rel="noopener"><span class="ic">🚇</span><span><b>札幌市交通局（地鐵・市電）</b><small>運行狀況與公告</small></span></a>
+      <a href="https://www.hokkaido-airports.com/ja/new-chitose/airport/fis/?initial" target="_blank" rel="noopener"><span class="ic">🛫</span><span><b>新千歲機場 即時航班</b><small>查 FD242／FD243 有沒有延誤</small></span></a>
+    </div>
+    <p class="note">※ 電話與地址依官方網站整理（2026/12），撥打前請以最新公告為準。緊急專線僅限危及生命安全時使用。</p>
+    <p style="text-align:center;margin-top:20px"><a class="nl" href="index.html" style="text-decoration:none;font-size:15px;padding:6px 16px;border:3px solid var(--ink);border-radius:999px;background:var(--pink)">← 回行程首頁</a></p>
+  </div>
+</section>
+</main>
+
+<div class="big" id="big" role="dialog" aria-modal="true" aria-label="放大顯示"><div class="ja" id="bigJa"></div><div class="zh" id="bigZh"></div><div class="hint">（給店員看）</div><button type="button" id="bigClose">關閉</button></div>
+
+<footer><p>札幌雪國小旅行・2026 冬<br>出門在外，平安最重要！</p></footer>
+
+<script>
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const PH = {
+ "🍜 點餐":[
+  ["我要這個","これをください","kore o kudasai"],["兩位","二人です","futari desu"],["有中文菜單嗎？","中国語のメニューはありますか？","chūgokugo no menyū wa arimasu ka"],
+  ["推薦什麼？","おすすめは何ですか？","osusume wa nan desu ka"],["請不要放冰塊","氷なしでお願いします","kōri nashi de onegaishimasu"],["請不要太辣","辛さ控えめでお願いします","karasa hikaeme de onegaishimasu"],
+  ["請給我水","お水をください","omizu o kudasai"],["結帳","お会計お願いします","okaikei onegaishimasu"],["可以刷卡嗎？","カードで払えますか？","kādo de haraemasu ka"],["內用／外帶","店内で／持ち帰りで","tennai de / mochikaeri de"]],
+ "🗺 問路・交通":[
+  ["〇〇在哪裡？","〇〇はどこですか？","〇〇 wa doko desu ka"],["洗手間在哪裡？","トイレはどこですか？","toire wa doko desu ka"],["這班車會到〇〇嗎？","この電車は〇〇に行きますか？","kono densha wa 〇〇 ni ikimasu ka"],
+  ["請載我到這裡（給計程車看）","ここまでお願いします","koko made onegaishimasu"],["要在哪裡換車？","どこで乗り換えますか？","doko de norikaemasu ka"],["我迷路了","道に迷いました","michi ni mayoimashita"]],
+ "🛍 購物・退稅":[
+  ["可以免稅嗎？","免税できますか？","menzei dekimasu ka"],["要帶上飛機，請幫我包好","飛行機に乗るので、しっかり包んでください","hikōki ni noru node, shikkari tsutsunde kudasai"],
+  ["請分開裝","別々の袋に入れてください","betsubetsu no fukuro ni irete kudasai"],["有保冷袋嗎？","保冷バッグはありますか？","horei baggu wa arimasu ka"],
+  ["可以試吃嗎？","試食できますか？","shishoku dekimasu ka"],["賞味期限到什麼時候？","賞味期限はいつまでですか？","shōmi kigen wa itsu made desu ka"],["請給我袋子","袋をください","fukuro o kudasai"]],
+ "🏨 飯店":[
+  ["可以寄放行李嗎？","荷物を預かってもらえますか？","nimotsu o azukatte moraemasu ka"],["我要辦入住","チェックインお願いします","chekku-in onegaishimasu"],
+  ["我要退房","チェックアウトお願いします","chekku-auto onegaishimasu"],["可以叫計程車嗎？","タクシーを呼んでもらえますか？","takushī o yonde moraemasu ka"]],
+ "🩺 醫療":[
+  ["我身體不舒服","体調が悪いです","taichō ga warui desu"],["頭痛","頭が痛いです","atama ga itai desu"],["發燒","熱があります","netsu ga arimasu"],
+  ["肚子痛","お腹が痛いです","onaka ga itai desu"],["拉肚子","下痢をしています","geri o shite imasu"],["想吐","吐き気がします","hakike ga shimasu"],
+  ["喉嚨痛","喉が痛いです","nodo ga itai desu"],["感冒了","風邪をひきました","kaze o hikimashita"],["跌倒受傷了","転んでけがをしました","koronde kega o shimashita"],
+  ["腳扭到了","足をひねりました","ashi o hinerimashita"],["我對〇〇過敏","〇〇アレルギーがあります","〇〇 arerugī ga arimasu"],
+  ["請叫救護車","救急車を呼んでください","kyūkyūsha o yonde kudasai"],["附近有醫院嗎？","近くに病院はありますか？","chikaku ni byōin wa arimasu ka"],
+  ["藥局在哪裡？","薬局はどこですか？","yakkyoku wa doko desu ka"],["請給我感冒藥／止痛藥","風邪薬／痛み止めをください","kazegusuri / itamidome o kudasai"],["這個藥一天吃幾次？","この薬は1日何回飲みますか？","kono kusuri wa ichinichi nankai nomimasu ka"]],
+ "❄️ 雪地":[
+  ["路面很滑，請小心","道が滑りやすいので気をつけてください","michi ga suberiyasui node ki o tsukete kudasai"],["有賣冰爪（鞋子防滑）嗎？","靴の滑り止めは売っていますか？","kutsu no suberidome wa utte imasu ka"],
+  ["電車會誤點嗎？","電車は遅れていますか？","densha wa okurete imasu ka"],["暖暖包在哪裡賣？","カイロはどこで売っていますか？","kairo wa doko de utte imasu ka"]]
+};
+let phCur = Object.keys(PH)[0];
+function renderPh(){
+  $("phTabs").innerHTML = Object.keys(PH).map(k=>`<button type="button" class="ph-tab" aria-pressed="${k===phCur}" data-k="${esc(k)}">${esc(k)}</button>`).join("");
+  $("phList").innerHTML = PH[phCur].map((p,i)=>`<button type="button" data-i="${i}"><span class="zh">${esc(p[0])}</span><span class="ja">${esc(p[1])}</span><span class="rm">${esc(p[2])}</span></button>`).join("");
+}
+$("phTabs").addEventListener("click", e=>{ const b=e.target.closest(".ph-tab"); if(!b) return; phCur=b.dataset.k; renderPh(); });
+$("phList").addEventListener("click", e=>{ const b=e.target.closest("button"); if(!b) return; const p=PH[phCur][+b.dataset.i]; $("bigJa").textContent=p[1]; $("bigZh").textContent=p[0]; $("big").classList.add("show"); $("bigClose").focus(); });
+$("bigClose").addEventListener("click", ()=>$("big").classList.remove("show"));
+$("big").addEventListener("click", e=>{ if(e.target.id==="big") $("big").classList.remove("show"); });
+document.addEventListener("keydown", e=>{ if(e.key==="Escape") $("big").classList.remove("show"); });
+// 從首頁連結 help.html#medical 直接開醫療
+if (location.hash==="#medical") phCur="🩺 醫療";
+renderPh();
+</script>
+<script>
+if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").catch(()=>{}); }); }
+</script>
+</body>
+</html>

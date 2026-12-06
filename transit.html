@@ -176,6 +176,18 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px}
 .tr-legend{display:flex;flex-wrap:wrap;gap:8px;font-size:12.5px;margin-top:10px;align-items:center}
 .tr-legend span{display:inline-flex;align-items:center;gap:4px}
 .tr-legend i{display:inline-block;width:22px;height:12px;border:2px solid var(--ink);border-radius:4px}
+
+.live{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:16px}
+.live a{display:flex;align-items:center;gap:8px;text-decoration:none;padding:10px;border:2px solid var(--ink);border-radius:14px;background:var(--white);font-size:13.5px;line-height:1.35}
+.live a span{font-size:22px}
+.tk{margin-top:22px}
+.tk table{width:100%;border-collapse:separate;border-spacing:0;font-size:13.5px;border:2px solid var(--ink);border-radius:14px;overflow:hidden;background:var(--white)}
+.tk th,.tk td{padding:7px 8px;border-bottom:2px dashed rgba(62,58,57,.25);text-align:left;vertical-align:top}
+.tk th{background:var(--blue);font-weight:400}
+.tk tr:last-child td{border-bottom:0}
+.tk .yes{background:#FFF1EE}
+.tk b{font-weight:400}
+.tip-box{margin-top:10px;padding:10px 12px;border:2px dashed var(--ink);border-radius:14px;background:var(--soft);font-size:13.5px;line-height:1.6}
 </style>
 </head>
 <body>
@@ -194,6 +206,7 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px}
     <a class="nl" href="gifts.html">伴手禮</a>
     <a class="nl" href="money.html">分帳</a>
     <a class="nl" href="index.html#hotel">住宿</a>
+    <a class="nl" href="help.html">日文・急救</a>
   </div>
 </nav>
 
@@ -222,6 +235,32 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px}
   <div class="wrap">
     <div id="trNext"></div>
     <div id="trDays"></div>
+    <div class="live">
+      <a href="https://www3.jrhokkaido.co.jp/webunkou/" target="_blank" rel="noopener"><span>🚆</span>JR 北海道<br>列車運行情報</a>
+      <a href="https://www.city.sapporo.jp/st/" target="_blank" rel="noopener"><span>🚇</span>札幌地鐵<br>運行狀況</a>
+      <a href="https://www.hokkaido-airports.com/ja/new-chitose/airport/fis/?initial" target="_blank" rel="noopener"><span>🛫</span>新千歲機場<br>即時航班</a>
+      <a href="help.html" ><span>🆘</span>日文小卡<br>緊急電話</a>
+    </div>
+
+    <div class="tk">
+      <h2><span class="dot" style="background:var(--yellow)"></span>要不要買交通票券？</h2>
+      <table>
+        <thead><tr><th>日期</th><th>預計搭地鐵</th><th>單趟合計</th><th>建議</th></tr></thead>
+        <tbody>
+          <tr class="yes"><td>12/11（五）</td><td>大通、バスセンター前、さっぽろ間約 4 趟</td><td>約 ¥840</td><td><b>信用卡感應</b>，平日到 ¥830 自動封頂</td></tr>
+          <tr><td>12/12（六）</td><td>晚餐來回大通 2 趟</td><td>¥420</td><td>單趟即可（假日上限 ¥520）</td></tr>
+          <tr><td>12/13（日）</td><td>晚餐來回すすきの 2 趟</td><td>¥420</td><td>單趟即可</td></tr>
+          <tr><td>12/14（一）</td><td>北13条東來回 2 趟</td><td>¥420</td><td>單趟即可；JR 小樽另計</td></tr>
+          <tr class="yes"><td>12/15（二）</td><td>圓山公園來回＋宮の沢來回 4 趟</td><td>約 ¥1,080</td><td><b>信用卡感應</b>或地鐵 1 日券（¥830），約省 ¥250</td></tr>
+          <tr><td>12/16（三）</td><td>不搭地鐵</td><td>—</td><td>只搭 JR 去機場</td></tr>
+        </tbody>
+      </table>
+      <div class="tip-box">
+        💳 <b>最省事的方法</b>：札幌地鐵從 2026/3/26 起可以用信用卡（Visa、Mastercard、JCB 等感應卡）直接刷進站，當天累積到平日 ¥830、假日 ¥520 就不再扣錢，等於自動幫你買一日券。Suica／Kitaca 沒有這個封頂功能。<br>
+        🚆 <b>JR 不用買周遊券</b>：這趟只有新千歲↔札幌（單程約 ¥1,200）和札幌↔小樽（單程約 ¥800）兩段，Day 2、3 跟團不用搭 JR，單買比較划算，刷 Suica／Kitaca 就能進站。<br>
+        ※ 地鐵票價：1 區 ¥210、2 區 ¥250、3 區 ¥290（依搭乘距離）；JR 票價為大約金額，以車站顯示為準。
+      </div>
+    </div>
     <div class="tr-legend"><span><i style="background:var(--soft);opacity:.6"></i>已過日期（劃掉）</span><span><i style="background:#FFF1EE"></i>下一班</span></div>
     <p class="note">※ 時間是行程規劃的預計出發時間，不是官方時刻表；點「查班次」會用 Google 地圖查當下的電車／巴士班次。日期以日本時間計算。</p>
     <p style="text-align:center;margin-top:20px"><a class="nl" href="index.html" style="text-decoration:none;font-size:15px;padding:6px 16px;border:3px solid var(--ink);border-radius:999px;background:var(--pink)">← 回行程首頁</a></p>

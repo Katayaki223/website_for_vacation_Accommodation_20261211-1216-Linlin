@@ -13,6 +13,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="札幌雪旅">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
@@ -224,6 +225,31 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px}
 .ln{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:999px;color:#fff;margin:0 2px;line-height:1.6;vertical-align:1px;white-space:nowrap}
 .ln-n{background:#2E9E4F}.ln-t{background:#F08A24}.ln-h{background:#2A8BD0}
 .sv{display:inline-block;margin:8px 0 0;font-size:12.5px;text-decoration:none;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow)}
+
+.day-map-wrap{margin-top:12px}
+.day-map{height:260px;border:var(--b);border-radius:16px;overflow:hidden;background:var(--blue);z-index:0}
+.map-note{font-size:12px;margin-top:4px;opacity:.8}
+.dm-pin{width:26px;height:26px;border-radius:50%;border:3px solid #3E3A39;background:#A8D3E6;font:13px/20px Huninn,sans-serif;text-align:center;color:#3E3A39}
+.dm-pin.must{background:#F2A497}
+.tl li.is-now .bx{background:#FFF7DC;box-shadow:3px 3px 0 var(--ink)}
+.tl li.is-now .nd{background:var(--yellow)}
+.tl li.is-next .bx{border-style:dashed;border-width:3px}
+.now-b{font-size:12px;padding:1px 9px;border-radius:999px;background:var(--yellow);border:2px solid var(--ink)}
+.next-b{font-size:12px;padding:1px 9px;border-radius:999px;background:var(--blue);border:2px solid var(--ink)}
+/* today card */
+.today{margin-top:18px;border:var(--b);border-radius:var(--r);background:var(--white);box-shadow:4px 4px 0 var(--ink);overflow:hidden}
+.today-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;background:var(--green);border-bottom:var(--b)}
+.today-top b{font-weight:400;font-size:17px}
+.today-body{padding:14px 16px;display:grid;gap:10px}
+.today-row{display:flex;gap:10px;align-items:flex-start;font-size:14.5px}
+.today-row .k{flex:none;width:64px;font-size:12.5px;padding:2px 0;text-align:center;border:2px solid var(--ink);border-radius:999px;background:var(--paper)}
+.today-bring{display:flex;flex-wrap:wrap;gap:6px}
+.today-bring span{font-size:12.5px;padding:1px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow)}
+.today-cd{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.today-cd div{border:2px solid var(--ink);border-radius:14px;padding:6px 4px;text-align:center;background:var(--paper);font-size:12px}
+.today-cd div b{display:block;font-size:20px;font-weight:400;font-variant-numeric:tabular-nums}
+.today-cd div.hot{background:#FFF1EE}
+.today-btn{font-family:inherit;font-size:14px;color:var(--ink);border:var(--b);border-radius:999px;background:var(--yellow);padding:5px 14px;cursor:pointer;text-decoration:none;justify-self:start}
 </style>
 </head>
 <body>
@@ -242,6 +268,7 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px}
     <a class="nl" href="gifts.html">伴手禮</a>
     <a class="nl" href="money.html">分帳</a>
     <a class="nl" href="#hotel">住宿</a>
+    <a class="nl" href="help.html">日文・急救</a>
   </div>
 </nav>
 
@@ -338,6 +365,7 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px}
       <div class="cd"><b id="cdS">--</b><span>秒</span></div>
     </div>
     <p class="cd-msg" id="cdMsg">距離出發還有</p>
+    <div class="today" id="todayCard" aria-live="polite"></div>
   </div>
 </section>
 
@@ -738,6 +766,42 @@ const LINE = s => s
   .replace(/南北線/g,'<span class="ln ln-n">N 南北線・綠</span>')
   .replace(/東西線/g,'<span class="ln ln-t">T 東西線・橘</span>')
   .replace(/東豐線/g,'<span class="ln ln-h">H 東豐線・藍</span>');
+
+/* ====== 景點座標（每日路線地圖用，部分為大約位置） ====== */
+const LL = {
+ "抵達新千歲機場":[42.7864,141.6766], "JR 快速エアポート → 札幌站":[43.0687,141.3508], "寄放行李 MyStays 札幌站北口":[43.0705,141.3492],
+ "午餐：湯咖哩 GARAKU":[43.0645,141.3540], "どんぐり アリオ札幌店":[43.0728,141.3818], "Majisand 人氣三明治":[43.0583,141.3557],
+ "北海道廳舊本廳舍（紅磚廳舍）":[43.0640,141.3474], "六花亭 札幌本店":[43.0655,141.3474], "札幌工廠 煉瓦館":[43.0650,141.3624],
+ "大通公園・白色燈樹節＋聖誕市集":[43.0600,141.3505], "北海道大學 夜間散步":[43.0710,141.3463], "抹茶甜點 RIQ":[43.0583,141.3505],
+ "Gelateria La Giostra 義式冰淇淋":[43.0573,141.3475], "MEGA 唐吉訶德 狸小路本店":[43.0573,141.3520],
+ "札幌站北口集合（Klook 一日遊）":[43.0695,141.3510], "旭山動物園":[43.7685,142.4799], "美瑛 網紅樹（Ken & Mary 之樹）":[43.6046,142.4492],
+ "白鬚瀑布":[43.4795,142.6386], "美瑛 白金青池":[43.4936,142.6142], "富良野 森林精靈露台":[43.3214,142.3607], "拓真館":[43.5557,142.4908],
+ "返回札幌站北口":[43.0695,141.3510], "晚餐：和牛涮涮鍋 富士山":[43.0598,141.3562],
+ "有珠山洞爺湖展望台（可選雪地摩托）":[42.5458,140.8401], "SAIRO 展望台":[42.6026,140.8090], "Lake Hill Farm 牧場":[42.6580,140.8173],
+ "昭和新山熊牧場":[42.5427,140.8634], "登別地獄谷":[42.4970,141.1466], "晚餐：成吉思汗だるま":[43.0548,141.3528],
+ "地鐵東豐線 → 北13條東站":[43.0770,141.3570], "札幌諏訪神社":[43.0762,141.3568], "JR 函館本線 → 小樽站":[43.1975,140.9940],
+ "午餐：和牛黒澤 小樽運河店":[43.1983,141.0010], "小樽運河遊覽船":[43.1985,141.0020], "茶和々 抹茶甜點":[43.1925,141.0040],
+ "銀之鐘 1號館":[43.1904,141.0063], "天上寺":[43.1891,141.0019], "天狗山纜車＋展望台夜景":[43.1810,140.9790],
+ "晚餐：若雞時代 なると本店":[43.1964,140.9965], "JR 返回札幌":[43.0687,141.3508],
+ "地鐵東西線 → 圓山公園站":[43.0565,141.3197], "北海道神宮參拜":[43.0545,141.3085], "六花亭 神宮茶屋店":[43.0551,141.3080],
+ "地鐵回札幌站":[43.0687,141.3508], "巴士 → 定山溪溫泉":[43.0680,141.3520], "午餐：紅葉亭 蕎麥麵":[42.9665,141.1625],
+ "定山溪神社＋定山源泉公園":[42.9670,141.1640], "二見吊橋＋二見公園":[42.9690,141.1560], "二見の足湯（四季のせせらぎ）":[42.9688,141.1575],
+ "地鐵東西線 → 宮の沢站":[43.0898,141.2777], "白色戀人公園 夜間點燈":[43.0890,141.2720], "晚餐：札幌站周邊":[43.0687,141.3508],
+ "MyStays 退房":[43.0705,141.3492], "JR 快速エアポート → 新千歲":[42.7875,141.6807], "國際線報到＋機場美食":[42.7864,141.6766]
+};
+/* 每天要帶的東西（今日卡片用） */
+const BRING = [
+ ["護照・機票","Suica／Kitaca","行動電源","厚外套"],
+ ["暖暖包","手套・毛帽","行動電源","車上小點心","防滑鞋"],
+ ["暖暖包","防滑鞋","熊牧場門票零錢","雪地摩托手套（有加購的話）"],
+ ["冰爪／防滑鞋","運河遊覽船預約","相機（天狗山夜景）","巴士零錢"],
+ ["河童巴士預約","小毛巾（足湯）","好脫的襪子","暖暖包"],
+ ["護照","行李秤重","ROYCE' 保冷袋","日圓零錢花完"]
+];
+const DAY_WX = [[43.0618,141.3545,"札幌"],[43.7685,142.4799,"旭川"],[42.5650,140.8190,"洞爺湖"],[43.1907,140.9947,"小樽"],[42.9676,141.1606,"定山溪"],[42.7752,141.6923,"新千歲"]];
+const jpNow = () => new Date(Date.now() + 9*3600000);            // 用 UTC 欄位讀日本時間
+const tripDayIdx = () => { const n=jpNow(); return (n.getUTCFullYear()===2026 && n.getUTCMonth()===11 && n.getUTCDate()>=11 && n.getUTCDate()<=16) ? n.getUTCDate()-11 : -1; };
+const tmMin = (tm, dayIdx) => { const m=/^(\d{1,2}):(\d{2})$/.exec(tm); if(!m) return null; let v=+m[1]*60+ +m[2]; if(dayIdx===0 && +m[1]<5) v+=1440; return v; };
 /* ====== 渲染 ====== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -767,17 +831,20 @@ function renderTabs(){
 }
 function renderDay(anim){
   const d = DAYS[cur], p = $("dayPanel");
+  // 今天模式：旅行當天標出「現在」「下一站」
+  const [nowI,nextI] = nowIdx(cur);
   p.setAttribute("aria-labelledby","tab"+cur);
   p.innerHTML = `
     <div class="dayhead">
       <div class="ic" aria-hidden="true">${ICONS[d.icon]}</div>
       <div><p>Day ${cur+1}・${d.d}（${d.w}）</p><h3>${esc(d.title)}</h3><p>${esc(d.sub)}</p></div>
     </div>
-    <ol class="tl">${d.items.map(it=>`
-      <li class="${it.must?'must':''}">
+    <div class="day-map-wrap"><div id="dayMap" class="day-map" aria-label="Day ${cur+1} 路線地圖"></div><p class="map-note">🗺 依時間順序連線，部分位置為大約位置；點數字看景點名稱。</p></div>
+    <ol class="tl">${d.items.map((it,ii)=>`
+      <li class="${it.must?'must':''} ${ii===nowI?'is-now':''} ${ii===nextI?'is-next':''}">
         <span class="tm">${esc(it.tm)}</span><span class="nd" aria-hidden="true"></span>
         <div class="bx">
-          <div class="ti">${esc(it.ti)}${it.must?'<span class="must-b">必去</span>':''}</div>
+          <div class="ti">${ii===nowI?'<span class="now-b">● 現在</span>':''}${ii===nextI?'<span class="next-b">下一站</span>':''}${esc(it.ti)}${it.must?'<span class="must-b">必去</span>':''}</div>
           <div class="ds">${esc(it.ds)}</div>${ROUTES[it.ti]?`<details class="route"><summary>🚉 搭車路線</summary><ol>${ROUTES[it.ti].map(r=>`<li>${LINE(esc(r))}</li>`).join("")}</ol></details>`:""}${PHOTO(it.ti)?`<a class="sv" href="${PHOTO(it.ti)}" target="_blank" rel="noopener">📷 看看這裡長什麼樣</a>`:""}
           <div class="tags">${it.tags.map(t=>`<span class="tg ${t[0]}">${esc(t[1])}</span>`).join("")}${NAVQ[it.ti]?`<a class="navbtn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(NAVQ[it.ti])}&travelmode=transit" target="_blank" rel="noopener" aria-label="導航到 ${esc(it.ti)}">🧭 導航</a>`:""}</div>
         </div>
@@ -785,6 +852,28 @@ function renderDay(anim){
     </ol>
     <button type="button" class="route-all" onclick="const ds=document.querySelectorAll('#dayPanel details.route');const o=[...ds].some(x=>!x.open);ds.forEach(x=>x.open=o);this.textContent=o?'🚉 收合全部路線':'🚉 展開全部路線'">🚉 展開全部路線</button><p class="daytip">💡 ${esc(d.tip)}</p>${d.link?`<p style="margin-top:10px"><a class="navbtn" style="margin:0;font-size:14px;padding:4px 14px;background:var(--green)" href="${d.link}" target="_blank" rel="noopener">🎫 查看 Klook 行程頁</a></p>`:""}`;
   if(anim){ p.classList.remove("bounce"); void p.offsetWidth; p.classList.add("bounce"); }
+  drawDayMap();
+}
+function nowIdx(di){
+  let nowI=-1, nextI=-1; if (tripDayIdx()!==di) return [nowI,nextI];
+  const d=DAYS[di], n=jpNow(); let m=n.getUTCHours()*60+n.getUTCMinutes(); if(di===0 && n.getUTCHours()<5) m+=1440;
+  d.items.forEach((it,ii)=>{ const t=tmMin(it.tm,di); if(t!==null && t<=m) nowI=ii; });
+  for (let ii=nowI+1; ii<d.items.length; ii++){ if(tmMin(d.items[ii].tm,di)!==null){ nextI=ii; break; } }
+  return [nowI,nextI];
+}
+let dayMap=null;
+function drawDayMap(){
+  const el=$("dayMap"); if(!el) return;
+  if(!window.L){ el.innerHTML='<p style="padding:12px;font-size:13px">地圖載入中…（離線時無法顯示）</p>'; return; }
+  if(dayMap){ dayMap.remove(); dayMap=null; }
+  dayMap=L.map(el,{scrollWheelZoom:false,zoomControl:true});
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{maxZoom:19,attribution:"© OpenStreetMap"}).addTo(dayMap);
+  const d=DAYS[cur], pts=[]; let n=0;
+  d.items.forEach(it=>{ const ll=LL[it.ti]; if(!ll) return; n++; pts.push(ll);
+    const icon=L.divIcon({className:"",html:`<div class="dm-pin ${it.must?'must':''}">${n}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
+    L.marker(ll,{icon}).addTo(dayMap).bindPopup(`<b>${esc(it.tm)}</b> ${esc(it.ti)}`); });
+  if(pts.length>1){ L.polyline(pts,{color:"#3E3A39",weight:3,dashArray:"6 6",opacity:.8}).addTo(dayMap); dayMap.fitBounds(pts,{padding:[28,28]}); }
+  else if(pts.length) dayMap.setView(pts[0],15);
 }
 function select(i, focus){
   cur = (i + DAYS.length) % DAYS.length;
@@ -902,6 +991,49 @@ const TRANSIT = [
   if (el) el.textContent = n ? `下一班：${n.t.slice(5,10).replace("-","/")} ${n.t.slice(11)} ${n.n}` : "交通都搭完了，辛苦啦！";
 })();
 
+/* ====== 首頁今日卡片＋Day 6 機場倒數 ====== */
+const AIRPORT_T = [
+ ["報到截止", "2026-12-16T13:00:00+09:00", true],
+ ["建議過安檢", "2026-12-16T13:15:00+09:00", false],
+ ["起飛", "2026-12-16T14:00:00+09:00", false]
+];
+let todayWx = null;
+async function loadTodayWx(i){
+  try{ const [la,lo]=DAY_WX[i]; const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${la}&longitude=${lo}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Asia%2FTokyo&forecast_days=1`); const d=await r.json();
+    todayWx={k:wxKind(d.daily.weather_code[0])[1], hi:Math.round(d.daily.temperature_2m_max[0]), lo:Math.round(d.daily.temperature_2m_min[0]), p:d.daily.precipitation_probability_max[0]}; renderToday(); }catch(e){}
+}
+function fmtLeft(ms){ if(ms<=0) return "已過"; const s=Math.floor(ms/1000), h=Math.floor(s/3600), m=Math.floor(s%3600/60); return h>0?`${h}時${String(m).padStart(2,"0")}分`:`${m}分${String(s%60).padStart(2,"0")}秒`; }
+function renderToday(){
+  const el=$("todayCard"); if(!el) return;
+  const i=tripDayIdx(), now=Date.now();
+  if(i===-1){
+    const before = now < new Date("2026-12-11T00:00:00+09:00");
+    el.innerHTML = before ? `<div class="today-top"><b>📋 出發前</b><span style="font-size:13px">Day 1 預覽</span></div>
+      <div class="today-body"><div class="today-row"><span class="k">第一站</span><span>12/11 03:30 桃園機場報到（AirAsia FD242 05:55）</span></div>
+      <div class="today-row"><span class="k">記得帶</span><span class="today-bring">${BRING[0].map(b=>`<span>${esc(b)}</span>`).join("")}</span></div>
+      <a class="today-btn" href="todo.html">✅ 看出發前待辦</a></div>`
+      : `<div class="today-top"><b>🎉 旅程結束</b></div><div class="today-body"><p>札幌雪國小旅行圓滿結束，辛苦啦！</p></div>`;
+    return;
+  }
+  const d=DAYS[i], n=jpNow(); let m=n.getUTCHours()*60+n.getUTCMinutes(); if(i===0&&n.getUTCHours()<5) m+=1440;
+  const next=d.items.find(it=>{const t=tmMin(it.tm,i); return t!==null && t>m;});
+  let cd="";
+  if(i===5){ cd=`<div class="today-cd">${AIRPORT_T.map(([k,t,hot])=>`<div class="${hot?'hot':''}">${k}<b>${fmtLeft(new Date(t)-now)}</b>${t.slice(11,16)}</div>`).join("")}</div>`; }
+  el.innerHTML = `<div class="today-top"><b>☀️ 今天・Day ${i+1} ${d.d}（${d.w}）</b><span style="font-size:13px">${esc(DAY_WX[i][2])}</span></div>
+    <div class="today-body">
+      <div class="today-row"><span class="k">行程</span><span>${esc(d.title)}</span></div>
+      <div class="today-row"><span class="k">天氣</span><span>${todayWx?`${esc(todayWx.k)}・${todayWx.hi}° / ${todayWx.lo}°・☂ ${todayWx.p??0}%`:"載入中…"}</span></div>
+      <div class="today-row"><span class="k">下一站</span><span>${next?`<b style="font-weight:400">${esc(next.tm)}</b> ${esc(next.ti)}`:"今天的行程都完成了，早點休息！"}</span></div>
+      <div class="today-row"><span class="k">記得帶</span><span class="today-bring">${BRING[i].map(b=>`<span>${esc(b)}</span>`).join("")}</span></div>
+      ${cd}
+      <button type="button" class="today-btn" id="todayGo">📅 看今天完整行程</button>
+    </div>`;
+  const go=$("todayGo"); if(go) go.onclick=()=>{ select(i); $("days").scrollIntoView({behavior:"smooth"}); };
+}
+(function(){ const i=tripDayIdx(); if(i>=0) loadTodayWx(i); renderToday(); setInterval(()=>{ renderToday(); if(tripDayIdx()===cur) renderDayKeepMap(); }, 1000); })();
+let _lastNowKey="";
+function renderDayKeepMap(){ const key=cur+":"+nowIdx(cur).join(","); if(_lastNowKey==="") { _lastNowKey=key; return; } if(key===_lastNowKey) return; _lastNowKey=key; renderDay(false); }
+
 /* 倒數 */
 function tick(){
   let ms = DEPART - Date.now();
@@ -917,7 +1049,9 @@ function tick(){
 }
 tick(); setInterval(tick,1000);
 </script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
+window.addEventListener("load", ()=>{ if (typeof drawDayMap==="function") drawDayMap(); });
 if ("serviceWorker" in navigator) { window.addEventListener("load", () => { navigator.serviceWorker.register("sw.js").then(()=>{ const o=document.getElementById("offState"); if(o) o.textContent="✅ 離線功能已啟用"; }).catch(()=>{}); }); }
 </script>
 </body>
