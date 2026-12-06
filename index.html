@@ -223,7 +223,7 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px}
 
 .ln{display:inline-block;font-size:11.5px;padding:0 7px;border-radius:999px;color:#fff;margin:0 2px;line-height:1.6;vertical-align:1px;white-space:nowrap}
 .ln-n{background:#2E9E4F}.ln-t{background:#F08A24}.ln-h{background:#2A8BD0}
-.sv{display:inline-block;margin:0 10px 10px;font-size:12.5px;text-decoration:none;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow)}
+.sv{display:inline-block;margin:8px 0 0;font-size:12.5px;text-decoration:none;padding:3px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--yellow)}
 </style>
 </head>
 <body>
@@ -600,6 +600,7 @@ const DAYS = [
 /* ====== 導航目的地（Google 地圖搜尋字） ====== */
 const HOTEL_Q = "ホテルマイステイズ札幌駅北口";
 const NAVQ = {
+ "六花亭 札幌本店":"六花亭 札幌本店",
  "地鐵東西線 → 宮の沢站":"宮の沢駅",
  "白色戀人公園 夜間點燈":"白い恋人パーク",
  "寄放行李 MyStays 札幌站北口":HOTEL_Q,
@@ -731,17 +732,8 @@ const ROUTES = {
  "國際線報到＋機場美食":["新千歲機場站在國內線航廈地下","沿「連絡施設」通道步行約 10 分到國際線航廈"]
 };
 
-/* ====== Google 街景座標 ====== */
-const SV = {
- "寄放行李 MyStays 札幌站北口":[43.0705,141.3492], "午餐：湯咖哩 GARAKU":[43.0645,141.3540], "どんぐり アリオ札幌店":[43.0728,141.3818],
- "Majisand 人氣三明治":[43.0583,141.3557], "北海道廳舊本廳舍（紅磚廳舍）":[43.0640,141.3474], "六花亭 札幌本店":[43.0655,141.3474],
- "札幌工廠 煉瓦館":[43.0650,141.3624], "大通公園・白色燈樹節＋聖誕市集":[43.0600,141.3505], "北海道大學 夜間散步":[43.0710,141.3463],
- "MEGA 唐吉訶德 狸小路本店":[43.0573,141.3520], "札幌站北口集合（Klook 一日遊）":[43.0695,141.3510], "晚餐：成吉思汗だるま":[43.0548,141.3528],
- "札幌諏訪神社":[43.0762,141.3568], "JR 函館本線 → 小樽站":[43.1975,140.9940], "午餐：和牛黒澤 小樽運河店":[43.1983,141.0010],
- "小樽運河遊覽船":[43.1985,141.0020], "天狗山纜車＋展望台夜景":[43.1810,140.9790], "地鐵東西線 → 圓山公園站":[43.0565,141.3197],
- "北海道神宮參拜":[43.0545,141.3085], "定山溪神社＋定山源泉公園":[42.9670,141.1640], "二見吊橋＋二見公園":[42.9690,141.1560],
- "地鐵東西線 → 宮の沢站":[43.0898,141.2777], "白色戀人公園 夜間點燈":[43.0890,141.2720]
-};
+/* ====== 地點照片 ====== */
+const PHOTO = t => NAVQ[t] && !/駅$|駅 地下鉄|地下鉄|バスターミナル|北7条西3/.test(NAVQ[t]) ? "https://www.google.com/search?tbm=isch&q=" + encodeURIComponent(NAVQ[t]) : null;
 const LINE = s => s
   .replace(/南北線/g,'<span class="ln ln-n">N 南北線・綠</span>')
   .replace(/東西線/g,'<span class="ln ln-t">T 東西線・橘</span>')
@@ -786,7 +778,7 @@ function renderDay(anim){
         <span class="tm">${esc(it.tm)}</span><span class="nd" aria-hidden="true"></span>
         <div class="bx">
           <div class="ti">${esc(it.ti)}${it.must?'<span class="must-b">必去</span>':''}</div>
-          <div class="ds">${esc(it.ds)}</div>${ROUTES[it.ti]?`<details class="route"><summary>🚉 搭車路線</summary><ol>${ROUTES[it.ti].map(r=>`<li>${LINE(esc(r))}</li>`).join("")}</ol>${SV[it.ti]?`<a class="sv" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${SV[it.ti][0]},${SV[it.ti][1]}" target="_blank" rel="noopener">📷 看目的地 Google 街景</a>`:""}</details>`:(SV[it.ti]?`<a class="sv" style="margin-top:8px" href="https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${SV[it.ti][0]},${SV[it.ti][1]}" target="_blank" rel="noopener">📷 看 Google 街景</a>`:"")}
+          <div class="ds">${esc(it.ds)}</div>${ROUTES[it.ti]?`<details class="route"><summary>🚉 搭車路線</summary><ol>${ROUTES[it.ti].map(r=>`<li>${LINE(esc(r))}</li>`).join("")}</ol></details>`:""}${PHOTO(it.ti)?`<a class="sv" href="${PHOTO(it.ti)}" target="_blank" rel="noopener">📷 看看這裡長什麼樣</a>`:""}
           <div class="tags">${it.tags.map(t=>`<span class="tg ${t[0]}">${esc(t[1])}</span>`).join("")}${NAVQ[it.ti]?`<a class="navbtn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(NAVQ[it.ti])}&travelmode=transit" target="_blank" rel="noopener" aria-label="導航到 ${esc(it.ti)}">🧭 導航</a>`:""}</div>
         </div>
       </li>`).join("")}
