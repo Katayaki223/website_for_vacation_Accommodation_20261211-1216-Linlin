@@ -1,6 +1,6 @@
 /* 札幌雪旅 離線快取 */
-const VERSION = "sapporo-v3";
-const CORE = ["./", "index.html", "todo.html", "gifts.html", "money.html",
+const VERSION = "sapporo-v4";
+const CORE = ["./", "index.html", "todo.html", "gifts.html", "money.html", "transit.html",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 
 self.addEventListener("install", e => {
