@@ -328,6 +328,10 @@ const SHOPS = {
   beer:  {n:"札幌啤酒博物館", a:"札幌市區", day:"未排入", sub:"博物館商店有限定周邊", q:"サッポロビール博物館"},
   letao: {n:"LeTAO 小樽洋菓子舖本店", a:"小樽", day:"Day 4", sub:"堺町通，雙層起司蛋糕本店", q:"小樽洋菓子舗ルタオ本店"},
   kitaichi:{n:"北一硝子 三號館", a:"小樽", day:"Day 4", sub:"玻璃杯、油燈、小擺飾", q:"北一硝子 三号館"},
+  kamaei:{n:"かま栄 工場直売店", a:"小樽", day:"Day 4", sub:"堺町通上的炸魚板老店，現炸「パンロール」", q:"かま栄 工場直売店 小樽"},
+  donki: {n:"MEGA 唐吉訶德 狸小路本店", a:"札幌市區", day:"Day 1 深夜", sub:"24 小時營業，藥妝、零食、調理包一次買", q:"MEGAドン・キホーテ 札幌狸小路本店"},
+  sairo: {n:"SAIRO 展望台 伴手禮店", a:"一日遊沿途", day:"Day 3", sub:"洞爺湖跟團行程會停，洞爺湖名物齊全", q:"サイロ展望台 洞爺湖"},
+  ningle:{n:"森林精靈露台", a:"一日遊沿途", day:"Day 2", sub:"森林小木屋裡的手作工藝小店", q:"ニングルテラス"},
   orgel: {n:"小樽音樂盒堂 本館", a:"小樽", day:"Day 4", sub:"蒸汽鐘旁的紅磚建築", q:"小樽オルゴール堂 本館"}
 };
 
@@ -356,7 +360,33 @@ const GIFTS = [
  {id:"glass", n:"小樽玻璃杯／油燈", b:"北一硝子", why:"手工玻璃杯，記得請店家包好防撞。", s:["kitaichi"],
   ic:ICON("#B9DAA5",`<path d="M20 16h24l-3 32H23Z" fill="#A8D3E6" ${SK}/><path d="M24 26h16" stroke="#FFFCF6" stroke-width="3"/>`)},
  {id:"orgel", n:"音樂盒", b:"小樽音樂盒堂", why:"可以自己挑曲子和造型，很有紀念價值。", s:["orgel"],
-  ic:ICON("#F6D27A",`<rect x="14" y="28" width="36" height="22" rx="4" fill="#F2A497" ${SK}/><path d="M14 28 L18 18 H46 L50 28" fill="#FFFCF6" ${SK}/><circle cx="32" cy="39" r="4" fill="#FFFCF6" ${SK}/>`)}
+  ic:ICON("#F6D27A",`<rect x="14" y="28" width="36" height="22" rx="4" fill="#F2A497" ${SK}/><path d="M14 28 L18 18 H46 L50 28" fill="#FFFCF6" ${SK}/><circle cx="32" cy="39" r="4" fill="#FFFCF6" ${SK}/>`)},
+ {id:"nogaku", n:"札幌農學校 牛奶餅乾", b:"きのとや", hot:true, why:"原料全部來自北海道，奶香濃、口感輕脆，價格親民又是個別包裝，送同事很好分。", s:["cts","daimaru"],
+  ic:ICON("#FFFCF6",`<rect x="12" y="20" width="40" height="26" rx="4" fill="#A8D3E6" ${SK}/><circle cx="24" cy="33" r="6" fill="#F6D27A" ${SK}/><circle cx="40" cy="33" r="6" fill="#F6D27A" ${SK}/>`)},
+ {id:"applepie", n:"札幌農學校 現烤蘋果派（機場限定）", b:"きのとや", why:"只在新千歲機場的工廠店現烤，回國前在機場吃剛好。", s:["cts"],
+  ic:ICON("#F6D27A",`<path d="M12 40 Q32 14 52 40Z" fill="#F2A497" ${SK}/><path d="M18 36h28M24 30h16" stroke="#3E3A39" stroke-width="2.5"/>`)},
+ {id:"snowcheese", n:"SNOW CHEESE 起司蛋糕", b:"SNOW CHEESE", why:"札幌人氣排隊甜點，只賣三款，常常早早賣完。", s:["cts"],
+  ic:ICON("#A8D3E6",`<path d="M12 40 L52 40 L52 28 L22 20 L12 28Z" fill="#FFFCF6" ${SK}/><circle cx="26" cy="32" r="3" fill="#F6D27A"/><circle cx="40" cy="34" r="2.5" fill="#F6D27A"/>`)},
+ {id:"okaki", n:"北海道開拓米果（開拓おかき）", b:"北菓樓", why:"用北海道各地海鮮做的鹹米果，不愛甜食的長輩也喜歡。", s:["kitakaro","daimaru","cts"],
+  ic:ICON("#B9DAA5",`<rect x="16" y="16" width="32" height="34" rx="6" fill="#FFFCF6" ${SK}/><path d="M22 28h20M22 36h14" stroke="#F2A497" stroke-width="4" stroke-linecap="round"/>`)},
+ {id:"yukiyakonko", n:"雪やこんこ 巧克力夾心餅", b:"六花亭", why:"可可餅乾夾白巧克力，包裝是雪景圖案，冬天限定感滿滿。", s:["rokka","cts"],
+  ic:ICON("#A8D3E6",`<rect x="14" y="24" width="36" height="18" rx="4" fill="#3E3A39"/><path d="M14 33h36" stroke="#FFFCF6" stroke-width="4"/>`)},
+ {id:"mifuyu", n:"美冬（Mifuyu）千層巧克力酥", b:"石屋製菓", why:"白色戀人同一家，酥脆千層包巧克力，比白色戀人少見一點。", s:["cts","daimaru"],
+  ic:ICON("#F2A497",`<rect x="18" y="16" width="28" height="34" rx="6" fill="#FFFCF6" ${SK}/><path d="M24 26h16M24 32h16M24 38h16" stroke="#A8D3E6" stroke-width="3"/>`)},
+ {id:"tenoir", n:"皇家奶茶巧克力（テノワール）", b:"LeTAO", why:"部落客實測很推的奶茶口味巧克力，常溫好帶。", s:["letao","cts"],
+  ic:ICON("#FFFCF6",`<rect x="14" y="20" width="36" height="26" rx="4" fill="#F6D27A" ${SK}/><rect x="20" y="26" width="10" height="14" rx="2" fill="#3E3A39"/><rect x="34" y="26" width="10" height="14" rx="2" fill="#3E3A39"/>`)},
+ {id:"haskap", n:"藍靛果珠寶（ハスカップジュエリー）", b:"もりもと", why:"北海道特產藍靛果做成的酸甜巧克力夾心，機場有限定包裝。", s:["cts","daimaru"],
+  ic:ICON("#B9DAA5",`<circle cx="26" cy="34" r="9" fill="#3E3A39"/><circle cx="40" cy="30" r="8" fill="#3E3A39"/><circle cx="23" cy="31" r="2" fill="#A8D3E6"/>`)},
+ {id:"wakasaimo", n:"わかさいも", b:"洞爺湖名物", why:"做成烤地瓜造型的和菓子，但其實不含地瓜，是洞爺湖代表伴手禮。", s:["sairo","cts"],
+  ic:ICON("#F6D27A",`<ellipse cx="32" cy="34" rx="18" ry="10" fill="#F2A497" ${SK}/><path d="M20 32 q12-6 24 0" fill="none" stroke="#3E3A39" stroke-width="2"/>`)},
+ {id:"panroll", n:"現炸魚板麵包捲（パンロール）", b:"かま栄", why:"小樽在地人推的魚漿裹麵包現炸，邊逛堺町通邊吃最剛好（現吃為主）。", s:["kamaei"],
+  ic:ICON("#A8D3E6",`<rect x="14" y="26" width="36" height="14" rx="7" fill="#F6D27A" ${SK}/><path d="M22 26v14M32 26v14M42 26v14" stroke="#3E3A39" stroke-width="2"/>`)},
+ {id:"ningle", n:"精靈露台手作小物", b:"森林精靈露台", why:"木雕、蠟燭、玻璃小飾品都是職人手作，每間小屋都不一樣。", s:["ningle"],
+  ic:ICON("#B9DAA5",`<path d="M16 44 L32 22 L48 44Z" fill="#F2A497" ${SK}/><rect x="28" y="34" width="8" height="10" fill="#F6D27A" ${SK}/>`)},
+ {id:"soupcurry", n:"湯咖哩調理包", b:"北海道各名店", why:"在家也能吃到札幌湯咖哩，唐吉訶德和機場都有很多牌子可選。", s:["donki","cts"],
+  ic:ICON("#F2A497",`<rect x="16" y="16" width="32" height="34" rx="4" fill="#FFFCF6" ${SK}/><circle cx="32" cy="34" r="8" fill="#F6D27A" ${SK}/>`)},
+ {id:"bayu", n:"北海道馬油・藥妝", b:"唐吉訶德", why:"冬天超乾燥，馬油乳霜保濕又好分送，順便補日本藥妝。", s:["donki"],
+  ic:ICON("#A8D3E6",`<rect x="20" y="22" width="24" height="26" rx="5" fill="#FFFCF6" ${SK}/><rect x="22" y="16" width="20" height="8" rx="2" fill="#F6D27A" ${SK}/>`)}
 ];
 
 const KEY = "sapporo2026-gifts";
@@ -364,7 +394,7 @@ let st = {done:{}, note:{}, custom:[]};
 try { const v = JSON.parse(localStorage.getItem(KEY)); if (v) st = Object.assign(st, v); } catch(e) {}
 const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch(e) {} };
 
-const AREAS = ["全部","札幌站周邊","札幌市區","小樽","機場"];
+const AREAS = ["全部","札幌站周邊","札幌市區","小樽","一日遊沿途","機場"];
 let area = "全部";
 const allGifts = () => GIFTS.concat(st.custom.map(c => ({...c, custom:true,
   ic:ICON("#FFFCF6",`<rect x="14" y="24" width="36" height="26" rx="4" fill="#B9DAA5" ${SK}/><rect x="10" y="18" width="44" height="10" rx="3" fill="#F2A497" ${SK}/><path d="M32 18v32" ${SK}/>`)})));
