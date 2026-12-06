@@ -194,6 +194,18 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px}
 .tr-list .when b{display:block;font-size:16px;font-weight:400}
 .tr-list .what small{display:block;font-size:12px}
 .tr-more{font-family:inherit;font-size:13px;color:var(--ink);border:2px solid var(--ink);border-radius:999px;background:var(--white);padding:3px 12px;cursor:pointer;margin-top:10px}
+
+/* route */
+.route{margin-top:8px;border:2px dashed var(--ink);border-radius:12px;background:var(--white);font-size:13px}
+.route summary{cursor:pointer;padding:5px 10px;list-style:none;display:flex;align-items:center;gap:6px}
+.route summary::-webkit-details-marker{display:none}
+.route summary:after{content:"▾";margin-left:auto;transition:transform .2s}
+.route[open] summary:after{transform:rotate(180deg)}
+.route ol{list-style:none;margin:0;padding:2px 10px 8px 10px;counter-reset:st}
+.route li{position:relative;padding:3px 0 3px 26px;counter-increment:st;line-height:1.45}
+.route li:before{content:counter(st);position:absolute;left:0;top:3px;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink);background:var(--blue);font-size:11px;display:grid;place-items:center;line-height:1}
+.route li:not(:last-child):after{content:"";position:absolute;left:10px;top:22px;bottom:-4px;border-left:2px dotted var(--ink)}
+.route-all{font-family:inherit;font-size:13px;color:var(--ink);border:2px solid var(--ink);border-radius:999px;background:var(--blue);padding:3px 12px;cursor:pointer;margin-top:10px}
 </style>
 </head>
 <body>
@@ -524,7 +536,7 @@ const DAYS = [
  { d:"12/14", w:"一", title:"諏訪神社＋小樽・天狗山夜景", sub:"運河遊覽船、抹茶甜點、天狗山夜景、若雞時代炸雞", icon:"canal",
    tip:"小樽坡道多、雪後很滑，穿防滑雪靴或加冰爪。運河遊覽船建議先上網預約；天狗山從小樽站搭 9 號巴士約 17 分鐘，纜車冬季營業到晚上。若雞時代可以外帶。",
    items:[
-   {tm:"08:00", ti:"地鐵東豐線 → 北13條東站", ds:"札幌站搭東豐線 2 站，出站步行約 2 分鐘。", tags:[["metro","東豐線"]]},
+   {tm:"08:00", ti:"地鐵東豐線 → 北13條東站", ds:"札幌站搭東豐線 1 站，出站步行約 2 分鐘。", tags:[["metro","東豐線"]]},
    {tm:"08:15", ti:"札幌諏訪神社", ds:"以結緣、安產聞名的神社，花手水和御朱印很漂亮。", tags:[["walk","步行 2 分"]], must:true},
    {tm:"09:40", ti:"JR 函館本線 → 小樽站", ds:"札幌站出發約 35–45 分鐘，坐右側靠海座位可看石狩灣。", tags:[["jr","JR 快速"]]},
    {tm:"11:00", ti:"午餐：和牛黒澤 小樽運河店", ds:"運河旁的和牛料理。", tags:[["walk","步行 10 分"]]},
@@ -536,20 +548,23 @@ const DAYS = [
    {tm:"18:30", ti:"晚餐：若雞時代 なると本店", ds:"小樽名物半隻炸雞，皮脆多汁。小樽站附近。", tags:[["bus","巴士回小樽站"],["walk","步行"]], must:true},
    {tm:"19:45", ti:"JR 返回札幌", ds:"約 40 分鐘回到札幌站。", tags:[["jr","JR"]]}
  ]},
- { d:"12/15", w:"二", title:"北海道神宮＋定山溪", sub:"早上參拜祈福，下午雪中溫泉街、吊橋與足湯", icon:"onsen",
-   tip:"往定山溪的「かっぱライナー號」需預約。足湯沒有提供毛巾，記得帶一條小毛巾擦腳，穿好脫的襪子。",
+ { d:"12/15", w:"二", title:"北海道神宮＋定山溪＋白色戀人點燈", sub:"早上參拜、下午溫泉街足湯、晚上甜蜜燈海", icon:"onsen",
+   tip:"白色戀人公園「Sweet Illumination 2026」開到 19:00（點燈約 16:00 起），17:30 前要到。往定山溪的河童巴士需預約；回程若巴士時間對不上，從定山溪直接搭計程車到白色戀人公園約 40 分鐘。足湯記得帶小毛巾。",
    items:[
    {tm:"08:30", ti:"地鐵東西線 → 圓山公園站", ds:"從札幌站搭南北線到大通轉東西線，約 15 分鐘。", tags:[["metro","地下鐵"]]},
    {tm:"09:00", ti:"北海道神宮參拜", ds:"雪中鳥居與參道，求個平安御守。", tags:[["walk","步行 15 分"]], must:true},
-   {tm:"10:00", ti:"六花亭 神宮茶屋店", ds:"神宮限定烤餅「判官さま」趁熱吃。", tags:[["walk","步行"]]},
-   {tm:"10:30", ti:"地鐵回札幌站", ds:"圓山公園站搭東西線到大通，轉南北線到札幌站。", tags:[["metro","地下鐵"]]},
+   {tm:"10:00", ti:"六花亭 神宮茶屋店", ds:"神宮限定烤餅「判官さま」趁熱吃。", tags:[["walk","步行 1 分"]]},
+   {tm:"10:30", ti:"地鐵回札幌站", ds:"回札幌站搭往定山溪的巴士。", tags:[["metro","地下鐵"]]},
    {tm:"11:30", ti:"巴士 → 定山溪溫泉", ds:"札幌站前搭「かっぱライナー號」約 60–70 分鐘（需預約）。", tags:[["bus","定鐵巴士"]]},
    {tm:"12:45", ti:"午餐：紅葉亭 蕎麥麵", ds:"定山溪溫泉街上的蕎麥麵老店。", tags:[["walk","步行"]]},
-   {tm:"14:00", ti:"定山溪神社＋定山源泉公園", ds:"源泉公園有免費足湯，還能自己煮溫泉蛋。", tags:[["walk","步行"]], must:true},
-   {tm:"14:45", ti:"二見吊橋＋二見公園", ds:"紅色吊橋配雪景溪谷，天黑前（約 16:00）去光線最好。", tags:[["walk","步行 10 分"]], must:true},
-   {tm:"15:30", ti:"二見の足湯（四季のせせらぎ）", ds:"二見吊橋附近的足湯，邊泡腳邊看雪景溪谷；如果沒開放，就回定山源泉公園的免費足湯（7:00–21:00）。", tags:[["walk","步行 5 分"]], must:true},
-   {tm:"17:00", ti:"巴士返回札幌", ds:"約 70 分鐘回到札幌站前。", tags:[["bus","巴士"]]},
-   {tm:"18:30", ti:"晚餐：札幌站周邊", ds:"stellar place、APIA 美食街選擇多；明天要早起去機場，早點休息、整理行李。", tags:[["walk","步行"]]}
+   {tm:"13:45", ti:"定山溪神社＋定山源泉公園", ds:"源泉公園有免費足湯，還能自己煮溫泉蛋。", tags:[["walk","步行"]], must:true},
+   {tm:"14:20", ti:"二見吊橋＋二見公園", ds:"紅色吊橋配雪景溪谷。", tags:[["walk","步行 10 分"]], must:true},
+   {tm:"15:00", ti:"二見の足湯（四季のせせらぎ）", ds:"二見吊橋附近的足湯；如果沒開放，就回定山源泉公園的免費足湯（7:00–21:00）。", tags:[["walk","步行 5 分"]], must:true},
+   {tm:"15:45", ti:"巴士返回札幌", ds:"約 70 分鐘回到札幌站前。", tags:[["bus","巴士"]]},
+   {tm:"17:05", ti:"地鐵東西線 → 宮の沢站", ds:"札幌站搭南北線到大通，轉東西線到終點宮の沢，約 20 分鐘。", tags:[["metro","地下鐵"]]},
+   {tm:"17:35", ti:"白色戀人公園 夜間點燈", ds:"Sweet Illumination 2026：白色戀人 50 週年的巨大愛心樹和雪花燈飾，開到 19:00。", tags:[["walk","步行 7 分"]], must:true},
+   {tm:"19:00", ti:"地鐵回札幌站", ds:"東西線到大通，轉南北線回札幌站。", tags:[["metro","地下鐵"]]},
+   {tm:"19:30", ti:"晚餐：札幌站周邊", ds:"stellar place、APIA 美食街選擇多；明天要早起去機場，早點休息、整理行李。", tags:[["walk","步行"]]}
  ]},
  { d:"12/16", w:"三", title:"新千歲機場・回家", sub:"早點到機場，最後逛一波", icon:"beer",
    tip:"14:00 的班機，伴手禮建議前一晚在札幌站買好；新千歲國內線航廈也很好逛。廉航注意行李重量，液體類伴手禮要托運。",
@@ -567,6 +582,8 @@ const DAYS = [
 /* ====== 導航目的地（Google 地圖搜尋字） ====== */
 const HOTEL_Q = "ホテルマイステイズ札幌駅北口";
 const NAVQ = {
+ "地鐵東西線 → 宮の沢站":"宮の沢駅",
+ "白色戀人公園 夜間點燈":"白い恋人パーク",
  "寄放行李 MyStays 札幌站北口":HOTEL_Q,
  "午餐：湯咖哩 GARAKU":"スープカレーGARAKU sitatte sapporo店",
  "どんぐり アリオ札幌店":"どんぐり アリオ札幌店",
@@ -649,6 +666,52 @@ const NAVQ = {
  "JR 快速エアポート → 新千歲":"札幌駅",
  "國際線報到＋機場美食":"新千歳空港 国際線ターミナル"
 };
+
+/* ====== 搭車路線說明 ====== */
+const ROUTES = {
+ "JR 快速エアポート → 札幌站":["新千歲機場站（地下 1 樓，JR 千歲線）","搭「快速エアポート」往札幌・小樽方向","札幌站下車（約 37 分，不用轉車）"],
+ "寄放行李 MyStays 札幌站北口":["JR 札幌站往「北口」出站","過馬路直走北 8 條，步行約 2 分到飯店"],
+ "午餐：湯咖哩 GARAKU":["飯店步行回札幌站","走地下步行空間（チ・カ・ホ）往大通方向","北 2 條出口直通 sitatte sapporo B1F（約 12 分）"],
+ "どんぐり アリオ札幌店":["步行回 JR 札幌站","JR 函館本線往岩見澤方向，1 站到「苗穗站」","苗穗站北口步行約 8 分到 Ario 札幌 1F","（或札幌站前巴士總站搭中央巴士往 Ario 札幌）"],
+ "Majisand 人氣三明治":["JR 苗穗站 → 札幌站（1 站）","地鐵南北線 さっぽろ（N06）→ 大通（N07）1 站","出站往南步行約 5 分（南 2 西 1）"],
+ "北海道廳舊本廳舍（紅磚廳舍）":["從南 2 西 1 往北走，穿過大通公園","步行約 15 分到北 3 西 6"],
+ "六花亭 札幌本店":["紅磚廳舍正門往北一條街","步行約 4 分（北 4 西 6）"],
+ "札幌工廠 煉瓦館":["往東步行約 16 分（北 2 東 4）","（或地鐵東西線 大通 → バスセンター前，步行 5 分）"],
+ "大通公園・白色燈樹節＋聖誕市集":["地鐵東西線 バスセンター前（T10）→ 大通（T09）1 站","出站就是大通公園，往西走到 4 丁目主會場","（也可以直接步行約 15 分）"],
+ "北海道大學 夜間散步":["地鐵南北線 大通（N07）→ さっぽろ（N06）1 站","北口步行約 5 分到北大正門（就在飯店旁）"],
+ "抹茶甜點 RIQ":["地鐵南北線 さっぽろ（N06）→ 大通（N07）1 站","出站往西南步行約 5 分（南 2 西 5）"],
+ "Gelateria La Giostra 義式冰淇淋":["往西南步行約 3 分（南 3 西 7）"],
+ "MEGA 唐吉訶德 狸小路本店":["沿狸小路往東步行約 3 分（南 3 西 4）","回飯店：地鐵末班約 24:00，建議搭計程車約 10 分"],
+ "札幌站北口集合（Klook 一日遊）":["飯店出門往西","步行約 3 分到北 7 西 3「團體巴士停車場」"],
+ "晚餐：和牛涮涮鍋 富士山":["從北口走到 JR 札幌站，搭地鐵南北線 さっぽろ（N06）→ 大通（N07）1 站","出站步行約 3 分到大通西 1 丁目 Le Trois 8F","回飯店：南北線 大通 → さっぽろ"],
+ "晚餐：成吉思汗だるま":["地鐵南北線 さっぽろ（N06）→ すすきの（N08）2 站","出站步行約 3 分（南 5 西 4）","回飯店：南北線 すすきの → さっぽろ"],
+ "地鐵東豐線 → 北13條東站":["札幌站地下的東豐線月台（さっぽろ H07）","往「栄町」方向，1 站到「北13条東」（H06）"],
+ "札幌諏訪神社":["北13条東站出站","步行約 2 分（北 12 東 1）"],
+ "JR 函館本線 → 小樽站":["東豐線 北13条東（H06）→ さっぽろ（H07）1 站","JR 札幌站搭函館本線往小樽方向（快速エアポート或區間快速）","小樽站下車（約 35–45 分）"],
+ "午餐：和牛黒澤 小樽運河店":["小樽站出口直走「中央通」往海的方向","步行約 10 分到運河旁的出拔小路"],
+ "小樽運河遊覽船":["出拔小路旁的「中央橋」乘船處","步行約 2 分"],
+ "茶和々 抹茶甜點":["沿運河往南走進「堺町通」","步行約 9 分"],
+ "銀之鐘 1號館":["沿堺町通繼續往南（會經過北一硝子、LeTAO、音樂盒堂）","步行約 5 分到メルヘン交差點旁"],
+ "天上寺":["從銀之鐘往山坡上走","步行約 12 分（雪天坡道滑，可搭計程車）"],
+ "天狗山纜車＋展望台夜景":["建議從天上寺搭計程車約 10 分到「天狗山ロープウエイ」山麓站","（或回小樽站前搭中央巴士 9 號「天狗山線」約 17 分到終點）","搭纜車約 4 分上山頂展望台"],
+ "晚餐：若雞時代 なると本店":["纜車下山，搭中央巴士 9 號到「小樽駅前」","步行約 5 分（稻穗 3 丁目）"],
+ "JR 返回札幌":["JR 小樽站搭函館本線往札幌方向","札幌站下車（約 35–45 分），北口步行 2 分回飯店"],
+ "地鐵東西線 → 圓山公園站":["地鐵南北線 さっぽろ（N06）→ 大通（N07）1 站","轉東西線往「宮の沢」方向，2 站到「円山公園」（T03）"],
+ "北海道神宮參拜":["円山公園站 3 號出口","穿過圓山公園步行約 15 分到神宮鳥居"],
+ "六花亭 神宮茶屋店":["就在神宮本殿旁，步行約 1 分"],
+ "地鐵回札幌站":["地鐵東西線往「新さっぽろ」方向到「大通」（T09）","轉南北線往「麻生」方向，1 站到「さっぽろ」（N06）"],
+ "巴士 → 定山溪溫泉":["札幌站前的巴士乘車處（以河童巴士預約確認信上的乘車點為準）","搭「かっぱライナー號」到「定山溪溫泉」（約 60–70 分）","（沒預約到：札幌站前巴士總站搭定鐵巴士 7・8 號「定山溪線」約 90 分）"],
+ "午餐：紅葉亭 蕎麥麵":["溫泉街下車後步行"],
+ "定山溪神社＋定山源泉公園":["溫泉街中心，紅葉亭步行約 5 分"],
+ "二見吊橋＋二見公園":["從源泉公園沿定山溪川往上游","走二見公園步道約 10 分到吊橋"],
+ "二見の足湯（四季のせせらぎ）":["二見吊橋附近，步行約 5 分"],
+ "巴士返回札幌":["溫泉街巴士站搭河童巴士（需預約）或定鐵巴士 7・8 號","到札幌站前（約 70–90 分）"],
+ "地鐵東西線 → 宮の沢站":["地鐵南北線 さっぽろ（N06）→ 大通（N07）1 站","轉東西線往「宮の沢」方向，到終點「宮の沢」（T01）","約 20 分"],
+ "白色戀人公園 夜間點燈":["宮の沢站 1 號出口","步行約 7 分到白色戀人公園"],
+ "晚餐：札幌站周邊":["札幌站直結 stellar place、APIA","吃完北口步行 2 分回飯店"],
+ "JR 快速エアポート → 新千歲":["飯店步行 2 分到 JR 札幌站","搭「快速エアポート」往新千歲機場方向","終點新千歲機場站下車（約 37 分）"],
+ "國際線報到＋機場美食":["新千歲機場站在國內線航廈地下","沿「連絡施設」通道步行約 10 分到國際線航廈"]
+};
 /* ====== 渲染 ====== */
 const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
@@ -684,12 +747,12 @@ function renderDay(anim){
         <span class="tm">${esc(it.tm)}</span><span class="nd" aria-hidden="true"></span>
         <div class="bx">
           <div class="ti">${esc(it.ti)}${it.must?'<span class="must-b">必去</span>':''}</div>
-          <div class="ds">${esc(it.ds)}</div>
+          <div class="ds">${esc(it.ds)}</div>${ROUTES[it.ti]?`<details class="route"><summary>🚉 搭車路線</summary><ol>${ROUTES[it.ti].map(r=>`<li>${esc(r)}</li>`).join("")}</ol></details>`:""}
           <div class="tags">${it.tags.map(t=>`<span class="tg ${t[0]}">${esc(t[1])}</span>`).join("")}${NAVQ[it.ti]?`<a class="navbtn" href="https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(NAVQ[it.ti])}&travelmode=transit" target="_blank" rel="noopener" aria-label="導航到 ${esc(it.ti)}">🧭 導航</a>`:""}</div>
         </div>
       </li>`).join("")}
     </ol>
-    <p class="daytip">💡 ${esc(d.tip)}</p>${d.link?`<p style="margin-top:10px"><a class="navbtn" style="margin:0;font-size:14px;padding:4px 14px;background:var(--green)" href="${d.link}" target="_blank" rel="noopener">🎫 查看 Klook 行程頁</a></p>`:""}`;
+    <button type="button" class="route-all" onclick="const ds=document.querySelectorAll('#dayPanel details.route');const o=[...ds].some(x=>!x.open);ds.forEach(x=>x.open=o);this.textContent=o?'🚉 收合全部路線':'🚉 展開全部路線'">🚉 展開全部路線</button><p class="daytip">💡 ${esc(d.tip)}</p>${d.link?`<p style="margin-top:10px"><a class="navbtn" style="margin:0;font-size:14px;padding:4px 14px;background:var(--green)" href="${d.link}" target="_blank" rel="noopener">🎫 查看 Klook 行程頁</a></p>`:""}`;
   if(anim){ p.classList.remove("bounce"); void p.offsetWidth; p.classList.add("bounce"); }
 }
 function select(i, focus){
@@ -794,7 +857,9 @@ const TRANSIT = [
   {t:"2026-12-14T19:45", ic:"🚆", n:"JR 回札幌", d:"小樽站 → 札幌站", from:"小樽駅", to:"札幌駅"},
   {t:"2026-12-15T08:30", ic:"🚇", n:"地鐵 南北線→東西線", d:"札幌站 → 大通 → 圓山公園站（北海道神宮）", from:"さっぽろ駅 地下鉄", to:"円山公園駅"},
   {t:"2026-12-15T11:30", ic:"🚌", n:"かっぱライナー號（需預約）", d:"札幌站前 → 定山溪・約 60–70 分", from:"札幌駅前バスターミナル", to:"定山渓温泉"},
-  {t:"2026-12-15T17:00", ic:"🚌", n:"巴士回札幌", d:"定山溪 → 札幌站前", from:"定山渓温泉", to:"札幌駅"},
+  {t:"2026-12-15T15:45", ic:"🚌", n:"巴士回札幌", d:"定山溪 → 札幌站前", from:"定山渓温泉", to:"札幌駅"},
+  {t:"2026-12-15T17:05", ic:"🚇", n:"地鐵 南北線→東西線", d:"札幌站 → 大通 → 宮の沢站（白色戀人公園點燈）", from:"さっぽろ駅 地下鉄", to:"宮の沢駅"},
+  {t:"2026-12-15T19:00", ic:"🚇", n:"地鐵回札幌站", d:"宮の沢 → 大通 → 札幌站", from:"宮の沢駅", to:"さっぽろ駅 地下鉄"},
   {t:"2026-12-16T10:30", ic:"🚆", n:"JR 快速エアポート", d:"札幌站 → 新千歲機場・約 40 分", from:"札幌駅", to:"新千歳空港駅"},
   {t:"2026-12-16T14:00", ic:"✈", n:"AirAsia FD243 起飛", d:"新千歲 → 桃園，17:55 抵達", to:"新千歳空港 国際線ターミナル"}
 ];
