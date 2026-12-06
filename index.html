@@ -57,18 +57,32 @@ h2 .dot{width:18px;height:18px;border:var(--b);border-radius:50%;flex:none}
 .cd-msg{text-align:center;margin-top:10px;font-size:14px}
 
 /* flights */
-.flights{display:grid;gap:16px}
-.flight{position:relative;overflow:hidden}
-.flight .lab{display:inline-block;font-size:13px;padding:2px 12px;border:2px solid var(--ink);border-radius:999px;margin-bottom:10px}
-.route{display:flex;align-items:center;justify-content:space-between;gap:8px}
-.port{text-align:center;min-width:72px}
-.port b{display:block;font-size:30px;font-weight:400;line-height:1}
-.port small{font-size:12px}
-.port .t{font-size:18px;margin-top:4px}
-.path{flex:1;position:relative;height:40px}
-.path:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:3px dashed var(--ink)}
-.path svg{position:absolute;left:50%;top:50%;width:40px;height:40px;transform:translate(-50%,-50%)}
-.fmeta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:12px;padding-top:10px;border-top:2px dashed var(--ink);font-size:14px}
+.flights{display:grid;gap:18px}
+/* boarding pass */
+.bp{position:relative;background:var(--white);border:var(--b);border-radius:var(--r);box-shadow:4px 4px 0 var(--ink);overflow:visible}
+.bp-top{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 16px;border-bottom:var(--b);border-radius:19px 19px 0 0}
+.bp-top b{font-weight:400;font-size:15px}
+.bp-top span{font-size:13px;padding:1px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--white);white-space:nowrap}
+.bp-main{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:6px;padding:16px 16px 14px}
+.bp-port{text-align:center;min-width:0}
+.bp-port .code{display:block;font-size:34px;line-height:1;letter-spacing:1px}
+.bp-port .city{font-size:12.5px;display:block;margin-top:2px}
+.bp-port .time{display:inline-block;margin-top:8px;font-size:20px;font-variant-numeric:tabular-nums;padding:1px 10px;border-radius:10px;background:var(--paper);border:2px solid var(--ink)}
+.bp-mid{display:flex;flex-direction:column;align-items:center;gap:2px;width:96px}
+.bp-line{position:relative;width:100%;height:30px}
+.bp-line:before{content:"";position:absolute;left:4px;right:4px;top:50%;border-top:3px dotted var(--ink)}
+.bp-line:after{content:"";position:absolute;right:0;top:50%;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translateY(-50%)}
+.bp-line i{position:absolute;left:0;top:50%;width:8px;height:8px;border-radius:50%;border:2px solid var(--ink);background:var(--white);transform:translateY(-50%)}
+.bp-line svg{position:absolute;left:50%;top:50%;width:34px;height:34px;transform:translate(-50%,-50%)}
+.bp-dur{font-size:11.5px;white-space:nowrap}
+.bp-cut{position:relative;height:0;border-top:3px dashed var(--ink);margin:0 14px}
+.bp-cut:before,.bp-cut:after{content:"";position:absolute;top:-14px;width:24px;height:24px;border-radius:50%;background:var(--paper);border:var(--b)}
+.bp-cut:before{left:-29px;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(45deg)}
+.bp-cut:after{right:-29px;border-right-color:transparent;border-top-color:transparent;transform:rotate(45deg)}
+.bp-foot{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:12px 16px 14px}
+.bp-foot div{font-size:13px;line-height:1.35;min-width:0}
+.bp-foot small{display:block;font-size:11px;opacity:.7}
+.bp .plane{animation:bob 2.4s ease-in-out infinite}
 .note{font-size:13px;opacity:.8;margin-top:10px}
 
 /* days */
@@ -464,8 +478,8 @@ footer{text-align:center;padding:30px 0 50px;font-size:13px}
 <script>
 /* ====== 可修改：航班 ====== */
 const FLIGHTS = [
-  { label:"去程", color:"var(--pink)", date:"12/11（五）", from:"TPE", fromName:"桃園", to:"CTS", toName:"新千歲", dep:"05:55", arr:"11:00", no:"AirAsia FD242", term:"桃園第 1 航廈" },
-  { label:"回程", color:"var(--green)", date:"12/16（三）", from:"CTS", fromName:"新千歲", to:"TPE", toName:"桃園", dep:"14:00", arr:"17:55", no:"AirAsia FD243", term:"新千歲國際線航廈" }
+  { label:"去程", color:"var(--pink)", date:"12/11（五）", from:"TPE", fromName:"桃園", to:"CTS", toName:"新千歲", dep:"05:55", arr:"11:00", no:"AirAsia FD242", term:"桃園 T1", dur:"飛行約 4h05m", checkin:"03:30 前", tz:"日本快 1 小時" },
+  { label:"回程", color:"var(--green)", date:"12/16（三）", from:"CTS", fromName:"新千歲", to:"TPE", toName:"桃園", dep:"14:00", arr:"17:55", no:"AirAsia FD243", term:"新千歲 國際線", dur:"飛行約 4h55m", checkin:"11:30 前", tz:"台灣慢 1 小時" }
 ];
 const DEPART = new Date("2026-12-11T05:55:00+08:00"); // 出發時間（台灣時間）
 
@@ -717,15 +731,20 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 $("flightList").innerHTML = FLIGHTS.map(f => `
-  <div class="card flight">
-    <span class="lab" style="background:${f.color}">${esc(f.label)}・${esc(f.date)}</span>
-    <div class="route">
-      <div class="port"><b>${esc(f.from)}</b><small>${esc(f.fromName)}</small><div class="t">${esc(f.dep)}</div></div>
-      <div class="path">${PLANE_SVG}</div>
-      <div class="port"><b>${esc(f.to)}</b><small>${esc(f.toName)}</small><div class="t">${esc(f.arr)}</div></div>
+  <article class="bp" aria-label="${esc(f.label)}航班 ${esc(f.no)}">
+    <div class="bp-top" style="background:${f.color}"><b>${esc(f.label)}・${esc(f.date)}</b><span>✈ ${esc(f.no)}</span></div>
+    <div class="bp-main">
+      <div class="bp-port"><span class="code">${esc(f.from)}</span><span class="city">${esc(f.fromName)}</span><span class="time">${esc(f.dep)}</span></div>
+      <div class="bp-mid" aria-hidden="true"><div class="bp-line"><i></i>${PLANE_SVG}</div><span class="bp-dur">${esc(f.dur)}</span></div>
+      <div class="bp-port"><span class="code">${esc(f.to)}</span><span class="city">${esc(f.toName)}</span><span class="time">${esc(f.arr)}</span></div>
     </div>
-    <div class="fmeta"><span>✈ ${esc(f.no)}</span><span>🏢 ${esc(f.term)}</span></div>
-  </div>`).join("");
+    <div class="bp-cut" aria-hidden="true"></div>
+    <div class="bp-foot">
+      <div><small>航廈</small>${esc(f.term)}</div>
+      <div><small>建議報到</small>${esc(f.checkin)}</div>
+      <div><small>時差</small>${esc(f.tz)}</div>
+    </div>
+  </article>`).join("");
 
 let cur = 0;
 function renderTabs(){
