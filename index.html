@@ -839,7 +839,7 @@ function renderDay(anim){
       <div class="ic" aria-hidden="true">${ICONS[d.icon]}</div>
       <div><p>Day ${cur+1}・${d.d}（${d.w}）</p><h3>${esc(d.title)}</h3><p>${esc(d.sub)}</p></div>
     </div>
-    <div class="day-map-wrap"><div id="dayMap" class="day-map" aria-label="Day ${cur+1} 路線地圖"></div><p class="map-note">🗺 依時間順序連線，部分位置為大約位置；點數字看景點名稱。</p></div>
+    <div class="day-map-wrap"><div id="dayMap" class="day-map" aria-label="Day ${cur+1} 路線地圖"></div><p class="map-note">🗺 依時間順序連線，部分位置為大約位置；點數字看景點名稱，可以縮放地圖。</p></div>
     <ol class="tl">${d.items.map((it,ii)=>`
       <li class="${it.must?'must':''} ${ii===nowI?'is-now':''} ${ii===nextI?'is-next':''}">
         <span class="tm">${esc(it.tm)}</span><span class="nd" aria-hidden="true"></span>
@@ -872,7 +872,7 @@ function drawDayMap(){
   d.items.forEach(it=>{ const ll=LL[it.ti]; if(!ll) return; n++; pts.push(ll);
     const icon=L.divIcon({className:"",html:`<div class="dm-pin ${it.must?'must':''}">${n}</div>`,iconSize:[26,26],iconAnchor:[13,13]});
     L.marker(ll,{icon}).addTo(dayMap).bindPopup(`<b>${esc(it.tm)}</b> ${esc(it.ti)}`); });
-  if(pts.length>1){ L.polyline(pts,{color:"#3E3A39",weight:3,dashArray:"6 6",opacity:.8}).addTo(dayMap); dayMap.fitBounds(pts,{padding:[28,28]}); }
+  if(pts.length>1){ L.polyline(pts,{color:"#3E3A39",weight:3,dashArray:"6 6",opacity:.8}).addTo(dayMap); const city=pts.filter(p=>!(p[0]<42.85&&p[1]>141.6)); dayMap.fitBounds(city.length>1?city:pts,{padding:[28,28]}); }
   else if(pts.length) dayMap.setView(pts[0],15);
 }
 function select(i, focus){
